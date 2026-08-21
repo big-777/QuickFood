@@ -2,7 +2,7 @@ const db = require("../db");
 
 async function produtosRoutes(fastify) {
 
-    // RF01 - Cadastrar produto
+    //RF01
     fastify.post("/produtos", async (request, reply) => {
 
         const { nome, descricao, preco, estoque } = request.body;
@@ -18,7 +18,7 @@ async function produtosRoutes(fastify) {
         return reply.code(201).send(resultado.rows[0]);
     });
 
-    // RF02 - Listar produtos
+    // RF02
     fastify.get("/produtos", async (request, reply) => {
 
         const resultado = await db.query(
@@ -28,7 +28,7 @@ async function produtosRoutes(fastify) {
         return reply.send(resultado.rows);
     });
 
-    // RF03 - Editar produto
+    // RF03
     fastify.put("/produtos/:id", async (request, reply) => {
 
         const { id } = request.params;
@@ -55,7 +55,7 @@ async function produtosRoutes(fastify) {
         return reply.send(resultado.rows[0]);
     });
 
-    // RF04 - Excluir produto
+    // RF04
     fastify.delete("/produtos/:id", async (request, reply) => {
 
         const { id } = request.params;
@@ -76,7 +76,7 @@ async function produtosRoutes(fastify) {
         });
     });
 
-    // RF08 - Consultar produto por ID
+    // RF08
     fastify.get("/produtos/:id", async (request, reply) => {
 
         const { id } = request.params;
